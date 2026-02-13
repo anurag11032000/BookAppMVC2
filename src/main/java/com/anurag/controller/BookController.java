@@ -126,9 +126,9 @@ public class BookController {
 		response.getOutputStream().write(pdf);
 	}
 	
-	@GetMapping("/login")
+	@GetMapping("/Login")
 	public String login() {
-		return "Login";
+		return "login";
 	}
 	
 	@PostMapping("/Login")
