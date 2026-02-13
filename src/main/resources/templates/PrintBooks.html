@@ -1,0 +1,188 @@
+
+ <!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Book App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #eef2f3, #8e9eab);
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        background: #2f3542;
+        color: white;
+        padding: 20px;
+        margin: 0;
+        text-align: center;
+        font-size: 32px;
+        letter-spacing: 1px;
+    }
+
+    .navbar {
+        padding: 15px;
+        background: #57606f;
+        text-align: center;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .navbar a:hover {
+        color: #ffd32a;
+    }
+
+    section {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .card {
+        border: 1px solid #333;
+        padding: 15px;
+        width: 260px;
+        margin: 20px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+
+    .card img {
+        border-radius: 6px;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        font-size: 16px;
+        margin: 8px 0;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #2ed573;
+        border: none;
+        font-size: 16px;
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background 0.3s ease;
+    }
+
+    button:hover {
+        background: #20bf6b;
+    }
+</style>
+
+</head>
+
+<body>
+
+<h1>Book App</h1>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="login">Login</a>
+</div>
+
+<section>
+    <div th:each="book : ${books}">
+        <div class="card">
+
+            <img height="100px" th:src="@{/GetImage(name=${book.name})}" />
+
+            <p><strong>Name:</strong> <span th:text="${book.name}"></span></p>
+            <p><strong>Price:</strong> <span th:text="${book.price}"></span></p>
+
+            <form action="BookDetails" method="post">
+                <input type="hidden" name="name" th:value="${book.name}">
+                <button>More Details</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1> Book App</h1>
+	<hr>
+	<a href="/">Home</a> &nbsp;&nbsp;&nbsp;&nbsp;
+	<a href="login">Login</a>&nbsp;&nbsp;&nbsp;&nbsp;
+	<hr>
+	<section style='display:flex; flex-wrap:wrap;'>
+		<div th:each="book : ${books}">
+			<div style="
+				    border:1px solid #333;
+				    padding:15px;
+				    width:300px;
+				    margin:20px auto;
+				    background: linear-gradient(135deg, #fdfbfb, #ebedee);
+				    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+				    border-radius:10px;
+				    font-family:Arial;
+				">
+				<img height ='100px' th:src ='@{/GetImage(name=${book.name})}'/>
+				
+				<img th:if="${book.image}" height='100px' th:src='@{/GetImage(name=${book.name})}'/>
+				<img th:if="${book.image==null}" height='100px' src='book.png'/>
+				 
+				<p>Name: <span th:text="${book.name}"></span> </p>
+				<p>Price: <span th:text="${book.price}"></span> </p>
+				<a href = 'BookDetails.jsp?name='> More Details</a>
+				<br><br>
+				<form action='BookDetails' method='post'>
+				<input type='hidden' name='name' th:value='${book.name}'>
+				<button>More Details</button>
+				</form>
+				</div>
+	 		</div>
+	  </section>
+</body>
+</html>
+ -->
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  

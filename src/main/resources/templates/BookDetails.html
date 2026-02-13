@@ -1,0 +1,200 @@
+
+ 
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Book Details</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #eef2f3, #8e9eab);
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    h1 {
+        background: #2f3542;
+        color: white;
+        padding: 20px;
+        margin: 0;
+        font-size: 32px;
+        letter-spacing: 1px;
+    }
+
+    .navbar {
+        padding: 15px;
+        background: #57606f;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .navbar a:hover {
+        color: #ffd32a;
+    }
+
+    .box {
+        border: 1px solid #333;
+        width: 340px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        text-align: left;
+    }
+
+    .box img {
+        display: block;
+        margin: 0 auto 15px auto;
+        border-radius: 8px;
+        box-shadow: 0 0 6px rgba(0,0,0,0.2);
+    }
+
+    .box p {
+        font-size: 17px;
+        margin: 10px 0;
+    }
+
+    .pdf-section {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #ccc;
+        text-align: center;
+    }
+
+    a.pdf-link {
+        font-size: 18px;
+        font-weight: bold;
+        color: #1e90ff;
+        text-decoration: none;
+    }
+
+    a.pdf-link:hover {
+        text-decoration: underline;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #2ed573;
+        border: none;
+        font-size: 16px;
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: background 0.3s ease;
+    }
+
+    button:hover {
+        background: #20bf6b;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>Book App</h1>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="login">Login</a>
+</div>
+
+<div class="box">
+
+    <img height="140px" th:src="@{/GetImage(name=${book.name})}" />
+
+    <p><strong>Name:</strong> <span th:text="${book.name}"></span></p>
+    <p><strong>Author:</strong> <span th:text="${book.aname}"></span></p>
+    <p><strong>Publisher:</strong> <span th:text="${book.pname}"></span></p>
+    <p><strong>Price:</strong> <span th:text="${book.price}"></span></p>
+
+    <div th:if="${book.content}" class="pdf-section">
+        <a class="pdf-link" target="_blank" th:href="@{/GetPdf(name=${book.name})}">View PDF</a>
+
+        <form action="DownloadPdf" method="post">
+            <input type="hidden" name="name" th:value="${book.name}">
+            <button>Download PDF</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
+ 
+ 
+ 
+
+
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1> Book App</h1>
+	<hr>
+	<a href="/">Home</a> &nbsp;&nbsp;&nbsp;&nbsp;
+	<a href="login">Login</a>&nbsp;&nbsp;&nbsp;&nbsp;
+	<hr>
+	
+	<div style="
+	        border:1px solid #333;
+		    padding:15px;
+		    width:300px;
+		    margin:20px auto;
+		    background: linear-gradient(135deg, #fdfbfb, #ebedee);
+		    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+		    border-radius:10px;
+		    font-family:Arial;">
+		<img height ='100px' th:src ='@{/GetImage(name=${book.name})}'/>
+		
+		<img th:if="${book.image}" height='100px' th:src='@{/GetImage(name=${book.name})}'/>
+		<img th:if="${book.image==null}" height='100px' src='book.png'/>
+		 
+		<p>Name:<span th:text="${book.name}"></span> </p>
+		<p>Author Name: <span th:text="${book.aname}"></span> </p>
+		<p>Publisher Name: <span th:text="${book.pname}"></span> </p>
+		<p>Price: <span th:text="${book.price}"></span> </p>
+		<div th:if='${book.content}'> 
+			<hr/>
+			<a  target="_blank" th:href ="@{/GetPdf(name=${book.name})}">View Pdf</a>
+			<hr/>
+			<form th:if='${book.content}' action='DownloadPdf' method='post'>
+				<input type='hidden' name='name' th:value='${book.name}'>
+				<br>
+				<button>Download Pdf</button>
+			</form>
+		</div>
+		
+	</div>
+	
+</body>
+</html>
+
+ -->
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

@@ -1,0 +1,210 @@
+  
+ 
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Book App</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #eef2f3, #8e9eab);
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    h1 {
+        background: #2f3542;
+        color: white;
+        padding: 20px;
+        margin: 0;
+        font-size: 32px;
+        letter-spacing: 1px;
+    }
+
+    .navbar {
+        padding: 15px;
+        background: #57606f;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .navbar a:hover {
+        color: #ffd32a;
+    }
+
+    .container {
+        width: 70%;
+        margin: 30px auto;
+        padding: 20px;
+        background: #ffffffaa;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .message {
+        background: #f1c40f;
+        padding: 10px;
+        font-size: 18px;
+        color: black;
+        border-radius: 6px;
+        margin-bottom: 25px;
+        font-weight: bold;
+    }
+
+    form {
+        margin: 25px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        width: 60%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    label {
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    input {
+        padding: 8px;
+        width: 60%;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        margin-top: 10px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 25px;
+        background: #2ed573;
+        border: none;
+        font-size: 16px;
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background: #20bf6b;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Book App</h1>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="login">Login</a>
+</div>
+
+<div class="container">
+
+    <p th:if="${msg}" th:text="${msg}" class="message"></p>
+
+    <h2>Search By Book Name</h2>
+    <form action="SearchBook" method="post">
+        <label>Name:</label>
+        <input type="text" name="name" required />
+        <br>
+        <button>Search</button>
+    </form>
+
+    <h2>Search By Author Name</h2>
+    <form action="SearchBook2" method="post">
+        <label>Author Name:</label>
+        <input type="text" name="aname" required />
+        <br>
+        <button>Search</button>
+    </form>
+
+    <h2>Search By Author Name & Price</h2>
+    <form action="SearchBook3" method="post">
+        <label>Price:</label>
+        <input type="number" name="price" required />
+        <br><br>
+        <label>Author Name:</label>
+        <input type="text" name="aname" required />
+        <br>
+        <button>Search</button>
+    </form>
+
+</div>
+
+</body>
+</html>
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ <!--  
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Book App</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+   <h1> Book App</h1>
+   <hr>
+   <a href='/'>Home</a> &nbsp;&nbsp;&nbsp;&nbsp;
+   <a href='login'>Login</a> &nbsp;&nbsp;&nbsp;&nbsp;
+   <hr>
+   <p th:if="${msg}" th:text="${msg}" style="background-color:yellow; padding:20px;"></p>
+   <h2>Search By Book Name</h2>
+   <form action="SearchBook" method="post">
+       <label>Name:</label>
+       <input type="text" name="name" required />
+       <br><br>
+       <button>Submit</button>
+   </form>
+   
+   <h2>Search Book By Author Name</h2>
+   <form action="SearchBook2" method="post">
+       <label>Author Name:</label>
+       <input type="text" name="aname" required />
+       <br><br>
+       <button>Submit</button>
+   </form>
+   
+   <h2>Search Book By Author Name And Price</h2>
+   <form action="SearchBook3" method="post">
+   	   <label>Price:</label>
+       <input type="number" name="price" required />
+       <label>Author Name:</label>
+       <input type="text" name="aname" required />
+       <br><br>
+       <button>Submit</button>
+   </form>
+   
+</body>
+</html> 
+
+  -->
+ 
+ 
+ 
+ 
+ 
+ 
